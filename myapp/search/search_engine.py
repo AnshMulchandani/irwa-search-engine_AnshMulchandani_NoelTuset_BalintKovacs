@@ -168,7 +168,7 @@ class SearchEngine:
                     images=raw_doc.get("images") or [],
                     # --- Extra fields added to objects.py useful for analitics ---
                     ranking=rank,
-                    doc_details_url=f"doc_details?pid={pid}&search_id={search_id}",
+                    doc_details_url=f"doc_details?pid={pid}&search_id={search_id}&rank={rank}",
                 )
             )
 
