@@ -103,10 +103,10 @@ def index():
     return render_template('index.html', page_title="Welcome")
 
 
-@app.route('/search', methods=['POST'])
+@app.route('/search', methods=['POST', 'GET'])
 def search_form_post():
     
-    search_query = request.form['search-query']
+    search_query = request.values.get('search-query', '').strip()
     algorithm = request.values.get('algorithm', 'custom') #tune to use other algorithms
 
     session['last_search_query'] = search_query
